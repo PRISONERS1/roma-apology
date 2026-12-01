@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Romty ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 12px;
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe1eb, #f7b6ce, #ffdce8);
+  color: #813650;
+  overflow-x: hidden;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  padding: 30px 23px;
+  text-align: center;
+  background: rgba(255,255,255,.91);
+  border-radius: 25px;
+  box-shadow: 0 12px 45px #b64c7540;
+  position: relative;
+  z-index: 2;
+}
+
+.heart {
+  font-size: 65px;
+  animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.15); }
+}
+
+h1 {
+  color: #c34b78;
+  font-size: 30px;
+}
+
+p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.letter {
+  background: #fff3f7;
+  border-radius: 17px;
+  padding: 15px;
+  margin: 22px 0;
+}
+
+h2 {
+  font-size: 22px;
+  margin-top: 28px;
+}
+
+button {
+  border: 0;
+  padding: 14px 23px;
+  margin: 8px 4px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+button:active {
+  transform: scale(.94);
+}
+
+#yes {
+  color: white;
+  background: #e84f86;
+}
+
+#no {
+  color: #b83f70;
+  background: #ffe0eb;
+}
+
+#message {
+  margin-top: 22px;
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.6;
+}
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  animation: floatUp 5s linear forwards;
+  z-index: 1;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(30deg);
+    opacity: 0;
+  }
+}
+
+.hidden { display: none; }
+
+#final {
+  padding: 20px 0;
+}
+
+#final h1 { font-size: 34px; }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="main">
+
+  <div class="heart">❤️</div>
+
+  <h1>Dear Roma...</h1>
+
+  <h2>I'm Really Sorry</h2>
+
+  <div class="letter">
+    <p>
+      I know words can't undo what happened,
+      but I want you to know how truly sorry .
+    </p>
+
+    <p>
+      You mean more to me than I can ever explain.
+      I never wanted to be the reason behind your sadness.
+      If I could go back and make things right, I would...
+    </p>
+
+    <p>
+      I'm asking for a chance to show you that I can do better.
+    </p>
+
+    <p>
+      You deserve happiness, honesty, and love.
+      And I want to be someone who gives you all three.
+    </p>
+
+    <p>
+      I jjust know we both love each other but so much happened between us and even if i will always choose you and only you .
+    </p>
+  </div>
+
+  <h2>Will You Forgive Me, mariam?</h2>
+
+  <button id="yes" onclick="sayYes()">Yes ❤️</button>
+  <button id="no" onclick="sayNo()">No 💔</button>
+
+  <div id="message"></div>
+</div>
+
+<div class="card hidden" id="final">
+  <div class="heart">❤️</div>
+  <h1>yessssss!</h1>
+  <p>
+    BEGAD I HAVE TRIED EVERYTHING. You dont know how much this means to me and i will show you
+    through my actions, not just my words.
+if you accpeted to see it i hope its before our anniversary 12/12 w dw i have alr preparied the gift and if you acepted my appolgy please dm 3shan mesh hygly if you said yes or no .
+  </p>
+  <h2>You're so special to me.</h2>
+  <p> بحبكككك ❤️</p>
+</div>
+
+<script>
+let noCount = 0;
+
+const noMessages = [
+  "Think Again? ",
+  "Are you sure, Roma? 💔",
+  "Can I have one more chance? ",
+  "Please think about it again ❤️",
+  "My heart is still hoping...",
+  "I'll keep trying to make things right i swear",
+  "One more thought, Roma? ❤️"
+];
+
+function sayNo() {
+  const button = document.getElementById("no");
+  button.textContent =
+    noMessages[noCount % noMessages.length];
+  noCount++;
+  makeHearts(3);
+}
+
+function sayYes() {
+  document.getElementById("main").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+  makeHearts(35);
+}
+
+function makeHearts(amount) {
+  for (let i = 0; i < amount; i++) {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.textContent = ["❤️", "💕", "💗", "💖"][
+      Math.floor(Math.random() * 4)
+    ];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 22) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6500);
+  }
+}
+
+setInterval(() => makeHearts(1), 1800);
+</script>
+
+</body>
+</html>
